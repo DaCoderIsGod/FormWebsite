@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#123b50" />
+    <title>Daily Update Status Report | HARA Engineering Solutions</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"
+      defer
+    ></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <p class="brand">HARA <span>ENGINEERING SOLUTIONS</span></p>
+        <h1>Daily Update Status Report</h1>
+      </header>
+
+      <div class="report-meta">
+        <button class="download-button" id="download-pdf" type="button">
+          Download PDF
+        </button>
+      </div>
+
+      <section class="form-section" aria-labelledby="hara-manpower-title">
+        <h2 id="hara-manpower-title">Manpower Presents in HARA Site</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="hara-manpower-table">
+            <thead>
+              <tr>
+                <th>Presents</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    min="0"
+                    step="1"
+                    aria-label="HARA site manpower present"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    aria-label="HARA site manpower remarks"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="hara-manpower-table"
+          aria-label="Add HARA site manpower row"
+        >
+          + Add row
+        </button>
+        <template id="hara-manpower-row">
+          <tr>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="1"
+                aria-label="HARA site manpower present"
+              />
+            </td>
+            <td>
+              <input
+                required
+                type="text"
+                aria-label="HARA site manpower remarks"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="other-manpower-title">
+        <h2 id="other-manpower-title">Manpower Presents in Other Sites</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="other-manpower-table">
+            <thead>
+              <tr>
+                <th>Presents</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    min="0"
+                    step="1"
+                    aria-label="site manpower present"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="text"
+                    aria-label="site manpower remarks"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="other-manpower-table"
+        >
+          + Add row
+        </button>
+        <template id="other-manpower-row">
+          <tr>
+            <td>
+              <input
+                required
+                required
+                type="text"
+                aria-label="Other site name"
+              />
+            </td>
+            <td>
+              <input
+                required
+                required
+                type="number"
+                min="0"
+                step="1"
+                aria-label="Other site manpower present"
+              />
+            </td>
+            <td>
+              <input
+                required
+                required
+                type="text"
+                aria-label="Other site manpower remarks"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="consumables-title">
+        <h2 id="consumables-title">Consumables Update</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="consumables-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Full</th>
+                <th>Empty</th>
+                <th>Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">CO2</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="CO2 full"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="CO2 empty"
+                  />
+                </td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">O2</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="O2 full"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="O2 empty"
+                  />
+                </td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">LPG</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="LPG full"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="LPG empty"
+                  />
+                </td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">14 Inch Cutoff Wheels</th>
+                <td></td>
+                <td></td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="14 inch cutoff wheels quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Redoxide paint</th>
+                <td></td>
+                <td></td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Redoxide paint quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Da Grey paint</th>
+                <td></td>
+                <td></td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Da Grey paint quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Ox Blue paint</th>
+                <td></td>
+                <td></td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Ox Blue paint quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Tinner</th>
+                <td></td>
+                <td></td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Tinner quantity"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="consumables-table"
+        >
+          + Add row
+        </button>
+        <template id="consumables-row">
+          <tr>
+            <th scope="row">
+              <input
+                required
+                required
+                type="text"
+                aria-label="Consumable item"
+              />
+            </th>
+            <td>
+              <input
+                required
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Consumable full quantity"
+              />
+            </td>
+            <td>
+              <input
+                required
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Consumable empty quantity"
+              />
+            </td>
+            <td>
+              <input
+                required
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Consumable quantity"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="stock-title">
+        <h2 id="stock-title">Stock</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="stock-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Gloves</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Gloves quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Mig Tips</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Mig Tips quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Mig Caps</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Mig Caps quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Diffusers</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Diffusers quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">AG4 Cut Wheels</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="AG4 Cut Wheels quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Teflon Tapes</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Teflon Tapes quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Insulation Tapes</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Insulation Tapes quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Copper Legs</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Copper Legs quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Linedoor</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Linedoor quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Nam</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Nam quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Slate Pencils</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Slate Pencils quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Hose Pipe - MTR</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Hose Pipe quantity in meters"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Paint Rollers</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Paint Rollers quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">AG7 GR Wheels</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="AG7 GR Wheels quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">AG5 GR Wheels</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="AG5 GR Wheels quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">14 Inch Wheels</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="14 Inch Wheels quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Revits</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Revits quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Screws</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Screws quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">White Glass</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="White Glass quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Black Glass</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Black Glass quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">5m Tape</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="5m Tape quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">15m Tape</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="15m Tape quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">White Goggles</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="White Goggles quantity"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Black Goggles</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Black Goggles quantity"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="stock-table"
+        >
+          + Add row
+        </button>
+        <template id="stock-row">
+          <tr>
+            <td>
+              <input required required type="text" aria-label="Stock item" />
+            </td>
+            <td>
+              <input
+                required
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Stock quantity"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="today-work-title">
+        <h2 id="today-work-title">Today Work Status</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="today-work-table">
+            <thead>
+              <tr>
+                <th>Work</th>
+                <th>Completed</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Pug Cutting</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Pug Cutting completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Pug Cutting balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Built-Up</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Built-Up completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Built-Up balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Welding</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Welding completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Welding balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Grinding</th>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Grinding completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Grinding balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Painting</th>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Painting completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Painting balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Base Plate Holes</th>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Base Plate Holes completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Base Plate Holes balance"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="today-work-table"
+        >
+          + Add row
+        </button>
+        <template id="today-work-row">
+          <tr>
+            <td><input required type="text" aria-label="Work item" /></td>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Work completed"
+              />
+            </td>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Work balance"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="rice-mill-title">
+        <h2 id="rice-mill-title">Rice Mill Work</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="rice-mill-table">
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Work</th>
+                <th>Completed</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Rice Mill</th>
+                <td>Columns and Beams</td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Columns and Beams completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Columns and Beams balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Platforms</th>
+                <td>Framing</td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Framing completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Framing balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Platforms</th>
+                <td>25x25 Angle Fixing</td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="25x25 Angle Fixing completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="25x25 Angle Fixing balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Platforms</th>
+                <td>Welding</td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Rice Mill Welding completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Rice Mill Welding balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Platforms</th>
+                <td>Grinding</td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Rice Mill Grinding completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Rice Mill Grinding balance"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Platforms</th>
+                <td>Painting</td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Rice Mill Painting completed"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Rice Mill Painting balance"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="rice-mill-table"
+        >
+          + Add row
+        </button>
+        <template id="rice-mill-row">
+          <tr>
+            <td><input required type="text" aria-label="Rice Mill area" /></td>
+            <td><input required type="text" aria-label="Rice Mill work" /></td>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Rice Mill work completed"
+              />
+            </td>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Rice Mill work balance"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="vehicle-title">
+        <h2 id="vehicle-title">Today Vehicle In and Out List</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="vehicle-table">
+            <thead>
+              <tr>
+                <th>Vehicle In/Out</th>
+                <th>Material</th>
+                <th>Loading</th>
+                <th>Unloading</th>
+                <th>Vehicle No.</th>
+                <th>Total Weight (Tons)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <input required type="text" aria-label="Vehicle in or out" />
+                </td>
+                <td>
+                  <input required type="text" aria-label="Vehicle material" />
+                </td>
+                <td>
+                  <input required type="text" aria-label="Vehicle loading" />
+                </td>
+                <td>
+                  <input required type="text" aria-label="Vehicle unloading" />
+                </td>
+                <td>
+                  <input required type="number" aria-label="Vehicle number" />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Vehicle total weight in tons"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="vehicle-table"
+        >
+          + Add row
+        </button>
+        <template id="vehicle-row">
+          <tr>
+            <td>
+              <input required type="text" aria-label="Vehicle in or out" />
+            </td>
+            <td>
+              <input required type="text" aria-label="Vehicle material" />
+            </td>
+            <td><input required type="text" aria-label="Vehicle loading" /></td>
+            <td>
+              <input required type="text" aria-label="Vehicle unloading" />
+            </td>
+            <td><input required type="text" aria-label="Vehicle number" /></td>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Vehicle total weight in tons"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="expenses-title">
+        <h2 id="expenses-title">Company Expenses</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="expenses-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Bill</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <input required type="text" aria-label="Company expense" />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="any"
+                    aria-label="Company expense amount"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    aria-label="Company expense remarks"
+                  />
+                </td>
+                <td>
+                    <input type="text" required>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="expenses-table"
+        >
+          + Add row
+        </button>
+        <template id="expenses-row">
+          <tr>
+            <td><input required type="text" aria-label="Company expense" /></td>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Company expense amount"
+              />
+            </td>
+            <td>
+              <input
+                required
+                type="text"
+                aria-label="Company expense remarks"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="machinery-title">
+        <h2 id="machinery-title">Machinery and Tools in Other Sites</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="machinery-table">
+            <thead>
+              <tr>
+                <th>Project Name</th>
+                <th>Spanners</th>
+                <th>Machines</th>
+                <th>Ropes</th>
+                <th>Tools</th>
+                <th>Others</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <input required type="text" aria-label="Project name" />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    aria-label="Employees at project"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    aria-label="Machines at project"
+                  />
+                </td>
+                <td>
+                  <input required type="text" aria-label="Crane at project" />
+                </td>
+                <td>
+                  <input required type="text" aria-label="Tools at project" />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    aria-label="Other equipment at project"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="machinery-table"
+        >
+          + Add row
+        </button>
+        <template id="machinery-row">
+          <tr>
+            <td><input required type="text" aria-label="Project name" /></td>
+            <td>
+              <input required type="text" aria-label="Employees at project" />
+            </td>
+            <td>
+              <input required type="text" aria-label="Machines at project" />
+            </td>
+            <td>
+              <input required type="text" aria-label="Crane at project" />
+            </td>
+            <td>
+              <input required type="text" aria-label="Tools at project" />
+            </td>
+            <td>
+              <input
+                required
+                type="text"
+                aria-label="Other equipment at project"
+              />
+            </td>
+          </tr>
+        </template>
+      </section>
+
+      <section class="form-section" aria-labelledby="hire-tools-title">
+        <h2 id="hire-tools-title">Bike Petrol Expenses</h2>
+        <div class="table-wrap">
+          <table class="report-table" id="hire-tools-table">
+            <thead>
+              <tr>
+                <th>Purpose of Visit</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Start Km Reading with Time</th>
+                <th>End Km Reading With Time</th>
+                <th>Bike No.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    aria-label="Hired tool or equipment"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    min="0"
+                    step="any"
+                    aria-label="Hired tool quantity"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    min="0"
+                    step="any"
+                    aria-label="Hire expense amount"
+                  />
+                </td>
+                <td>
+                  <input
+                    required
+                    type="text"
+                    aria-label="Hire expense remarks"
+                  />
+                </td>
+                <td>
+                  <input required type="text" />
+                </td>
+                <td>
+                  <input type="number" required />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-row-button"
+          type="button"
+          data-add-row
+          data-target="hire-tools-table"
+        >
+          + Add row
+        </button>
+        <template id="hire-tools-row">
+          <tr>
+            <td>
+              <input
+                required
+                type="text"
+                aria-label="Hired tool or equipment"
+              />
+            </td>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Hired tool quantity"
+              />
+            </td>
+            <td>
+              <input
+                required
+                type="number"
+                min="0"
+                step="any"
+                aria-label="Hire expense amount"
+              />
+            </td>
+            <td>
+              <input required type="text" aria-label="Hire expense remarks" />
+            </td>
+          </tr>
+        </template>
+      </section>
+    </main>
+  </body>
+</html>
