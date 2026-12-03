@@ -214,7 +214,7 @@
                 "Content-Type": "text/plain"
                 },
                 body: JSON.stringify({
-                to_email: "cubersuper10@gmail.com",
+                to_email: "sivaganesh1803@gmail.com",
                 pdfBase64: pdfBase64
                 })
             });
