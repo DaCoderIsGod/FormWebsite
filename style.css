@@ -159,6 +159,10 @@ input:focus-visible {
     vertical-align: middle;
 }
 
+.report-table td:empty {
+    background-color: #e2e8eb;
+}
+
 .report-table thead th {
     background: #e8f4f3;
     color: #123b50;
